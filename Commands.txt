@@ -1,0 +1,56 @@
+### Comandos para auth-service 
+
+#### Fazer login: 
+curl -X POST http://auth-service:3000/login -H "Content-Type: application/json" -d "{ \"username\": \"seu_usuario\", \"password\": \"sua_senha\" }" 
+
+#### Registrar um novo usuário:
+curl -X POST http://auth-service:3000/register -H "Content-Type: application/json" -d "{ \"username\": \"novo_usuario\", \"password\": \"nova_senha\", \"email\": \"email@exemplo.com\" }"
+
+### Comandos para book-service #### 
+
+Listar todos os livros: 
+curl -X GET http://book-service:3000/livros -H "Authorization: Bearer SEU_TOKEN" 
+
+#### Adicionar um novo livro: 
+curl -X POST http://book-service:3000/livros -H "Content-Type: application/json" -H "Authorization: Bearer SEU_TOKEN" -d "{ \"titulo\": \"Nome do Livro\", \"autor\": \"Autor do Livro\", \"ano\": 2025, \"preco\": 19.99}"
+
+#### Buscar um livro específico por ID: 
+curl -X GET http://book-service:3000/livros/{id} -H "Authorization: Bearer SEU_TOKEN" 
+
+#### Atualizar informações de um livro: 
+curl -X PUT http://book-service:3000/livros/{id} -H "Content-Type: application/json" -H "Authorization: Bearer SEU_TOKEN" -d "{ \"titulo\": \"Novo Nome do Livro\", \"autor\": \"Novo Autor\", \"ano\": 2025, \"preco\": 24.99}" 
+
+#### Excluir um livro: 
+curl -X DELETE http://book-service:3000/livros/{id} -H "Authorization: Bearer SEU_TOKEN"
+
+### Comandos para order-service 
+
+#### Listar todos os pedidos: 
+curl -X GET http://order-service:3000/pedidos -H "Authorization: Bearer SEU_TOKEN" 
+
+#### Criar um novo pedido: 
+curl -X POST http://order-service:3000/pedidos -H "Content-Type: application/json" -H "Authorization: Bearer SEU_TOKEN" -d "{
+  "book_id": "691691bb4d76888ae67097b8",
+  "quantity": 2,
+  "date": "2025-11-14T00:00:00"
+}" 
+
+#### Buscar um pedido específico por ID: 
+curl -X GET http://order-service:3000/pedidos/{id} -H "Authorization: Bearer SEU_TOKEN" 
+
+#### Atualizar um pedido: 
+curl -X PUT http://order-service:3000/pedidos/{id} -H "Content-Type: application/json" -H "Authorization: Bearer SEU_TOKEN" -d "{ \"quantity\": 2 }" 
+
+#### Cancelar um pedido: 
+curl -X DELETE http://order-service:3000/pedidos/{id} -H "Authorization: Bearer SEU_TOKEN" 
+
+--- Observações: 
+
+1. Substitua `{id}` pelos IDs reais dos recursos (livros, pedidos, usuários) que deseja manipular. 
+2. Substitua `SEU_TOKEN` pelo token de autenticação obtido ao fazer login no `auth-service`.
+
+
+Acessos: 
+
+Mongo Express: http://localhost:8081
+RabbitMQ: http://localhost:15672
